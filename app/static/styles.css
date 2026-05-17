@@ -1,0 +1,116 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --bg-color: #ecf0f1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+}
+
+.upload-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.preview-container {
+    width: 100%;
+    height: 330px;
+    border: 2px dashed var(--accent-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    color: #5f6f7a;
+    text-align: center;
+}
+
+.preview-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.parameters {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    display: none;
+}
+
+.parameter-card {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.parameter-card h5 {
+    margin: 0 0 8px 0;
+}
+
+.progress-line {
+    height: 7px;
+    background: #d0d7de;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent-color);
+}
+
+.value {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--accent-color);
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+input[type='file'] {
+    margin: 10px 0;
+}
+
+.small-note {
+    color: #697b8a;
+    font-size: 14px;
+}

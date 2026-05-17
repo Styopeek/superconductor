@@ -1,0 +1,27 @@
+{
+  "PROFILE": "balanced",
+  "USE_COORD_CHANNELS": true,
+  "IN_CHANNELS": 5,
+  "REGRESSION_LOSS_TYPE": "weighted_mse_smooth_l1_mix",
+  "RECON_IMAGE_LOSS_WEIGHT": 0.65,
+  "RECON_EDGE_LOSS_WEIGHT": 0.35,
+  "IMAGE_SIZE": 256,
+  "BASE_CHANNELS": 28,
+  "DEPTH": 4,
+  "BATCH_SIZE": 20,
+  "STAGE1_EPOCHS": 14,
+  "STAGE2_EPOCHS": 50,
+  "CACHE_IMAGES_IN_RAM": true,
+  "REGRESSOR_ARCHITECTURE": "CoordConv U-Net decoder multi-scale GAP head with 1x1 projections and scale weights",
+  "MULTISCALE_PROJECTION_CHANNELS": 128,
+  "TARGET_LOSS_WEIGHTS": [
+    0.8,
+    2.6,
+    1.7,
+    0.9
+  ],
+  "CHECKPOINT_BY_VAL_R2": true,
+  "GRAD_CLIP_NORM": 1.0,
+  "USE_TRAIN_FLIP": false,
+  "DEVICE": "cpu"
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTSC Phase Diagram Analyzer</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="upload-container">
+        <h1>Phase Diagram Analyzer</h1>
+        <p>Загрузите изображение фазовой диаграммы для восстановления параметров гамильтониана.</p>
+        <p class="small-note">Модель: PyTorch U-Net-регрессор. Устройство: {{ device }}</p>
+
+        <input type="file" id="fileInput" accept="image/*">
+
+        <div class="preview-container" id="dropZone">
+            <div>
+                <strong>Выберите файл или перетащите изображение сюда</strong><br>
+                Можно использовать примеры из папки <code>tests/tests_files</code>.
+            </div>
+            <div class="loading"><div class="spinner"></div></div>
+        </div>
+
+        <div class="parameters" id="results">
+            <h3>Analysis Results</h3>
+
+            <div class="parameter-card">
+                <h5>D Parameter</h5>
+                <div class="progress-line"><div class="progress-fill" id="D_bar"></div></div>
+                <div class="value" id="D_value">--</div>
+            </div>
+
+            <div class="parameter-card">
+                <h5>V Parameter</h5>
+                <div class="progress-line"><div class="progress-fill" id="V_bar"></div></div>
+                <div class="value" id="V_value">--</div>
+            </div>
+
+            <div class="parameter-card">
+                <h5>tb Parameter</h5>
+                <div class="progress-line"><div class="progress-fill" id="tb_bar"></div></div>
+                <div class="value" id="tb_value">--</div>
+            </div>
+
+            <div class="parameter-card">
+                <h5>tp Parameter</h5>
+                <div class="progress-line"><div class="progress-fill" id="tp_bar"></div></div>
+                <div class="value" id="tp_value">--</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
